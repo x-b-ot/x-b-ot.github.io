@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HTMLの仕組み、基本構造、全主要タグ、属性、フォーム、セマンティクス、アクセシビリティを徹底解説した完全リファレンスガイド">
+  <title>HTML完全解説リファレンス 〜仕組みから実践仕様まで〜</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --code-bg: #0f172a;
+      --code-text: #f8fafc;
+      --accent-bg: #eff6ff;
+      --warn-bg: #fef2f2;
+      --warn-border: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      line-height: 1.75;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header.site-header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #fff;
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+    header.site-header h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2.2rem;
+      letter-spacing: 0.05em;
+    }
+    header.site-header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      max-width: 1400px;
+      margin: 0 auto;
+      gap: 2rem;
+      padding: 2rem 1.5rem;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      nav.toc { position: static !important; }
+    }
+    nav.toc {
+      position: sticky;
+      top: 1.5rem;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      max-height: calc(100vh - 3rem);
+      overflow-y: auto;
+    }
+    nav.toc h2 {
+      font-size: 1rem;
+      margin-top: 0;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--primary);
+    }
+    nav.toc ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+    nav.toc li { margin-bottom: 0.45rem; }
+    nav.toc a {
+      color: var(--text);
+      text-decoration: none;
+      display: block;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+    }
+    nav.toc a:hover {
+      background: var(--accent-bg);
+      color: var(--primary);
+    }
+    main {
+      min-width: 0;
+    }
+    section.chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    section.chapter > h2 {
+      font-size: 1.65rem;
+      margin-top: 0;
+      padding-bottom: 0.6rem;
+      border-bottom: 3px solid var(--primary);
+      color: #0f172a;
+    }
+    h3 {
+      font-size: 1.25rem;
+      margin-top: 2rem;
+      color: var(--primary-dark);
+      border-left: 4px solid var(--primary);
+      padding-left: 0.75rem;
+    }
+    h4 {
+      font-size: 1.05rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #f1f5f9;
+      color: #be185d;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 1.25rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+    .box-info {
+      background: var(--accent-bg);
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.25rem;
+      border-radius: 0 6px 6px 0;
+      margin: 1.25rem 0;
+    }
+    .box-warn {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 1rem 1.25rem;
+      border-radius: 0 6px 6px 0;
+      margin: 1.25rem 0;
+    }
+    .demo-box {
+      border: 2px dashed #cbd5e1;
+      background: #fafafa;
+      padding: 1.25rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+    }
+    .demo-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      background: #334155;
+      color: #fff;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+    footer.site-footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>HTML 完全解説リファレンス</h1>
+  <p>Webの基盤技術「HyperText Markup Language」の仕組み・構文・全主要要素・実践設計までを網羅</p>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="目次">
+    <h2>目次</h2>
+    <ul>
+      <li><a href="#ch1">1. HTMLとは何か・動作の仕組み</a></li>
+      <li><a href="#ch2">2. HTMLの基本構文とルール</a></li>
+      <li><a href="#ch3">3. 文書の骨格（メタデータ構造）</a></li>
+      <li><a href="#ch4">4. セマンティック（意味論的）要素</a></li>
+      <li><a href="#ch5">5. テキスト・見出し・意味付け要素</a></li>
+      <li><a href="#ch6">6. リンクとナビゲーションの仕組み</a></li>
+      <li><a href="#ch7">7. リスト（箇条書き・手順・定義）</a></li>
+      <li><a href="#ch8">8. 画像・音声・動画・埋め込み</a></li>
+      <li><a href="#ch9">9. テーブル（表組み）の完全構造</a></li>
+      <li><a href="#ch10">10. フォームと入力コントロール</a></li>
+      <li><a href="#ch11">11. インタラクティブ要素・最新タグ</a></li>
+      <li><a href="#ch12">12. グローバル属性とデータ属性</a></li>
+      <li><a href="#ch13">13. アクセシビリティ（WAI-ARIA）</a></li>
+      <li><a href="#ch14">14. 文字参照・エスケープ・MIME</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="ch1" class="chapter">
+      <h2>1. HTMLとは何か・動作の仕組み</h2>
+      <p><strong>HTML（HyperText Markup Language）</strong>は、Webページの「構造」と「意味（セマンティクス）」を定義するためのマークアップ言語です。プログラミング言語（条件分岐やループ計算を行う言語）ではなく、文書内の各パーツに「ここは見出し」「ここは段落」「ここは画像」という役割（ラベル）を付けるための言語です。</p>
+
+      <h3>Webの3大技術におけるHTMLの役割</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>技術</th>
+            <th>正式名称</th>
+            <th>役割（家に例えた場合）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>HTML</strong></td>
+            <td>HyperText Markup Language</td>
+            <td><strong>骨組み・間取り</strong>（文書の構造・意味・コンテンツ）</td>
+          </tr>
+          <tr>
+            <td><strong>CSS</strong></td>
+            <td>Cascading Style Sheets</td>
+            <td><strong>内装・外観デザイン</strong>（色・サイズ・レイアウト・アニメーション）</td>
+          </tr>
+          <tr>
+            <td><strong>JavaScript</strong></td>
+            <td>JavaScript (ECMAScript)</td>
+            <td><strong>電気・水道・自動ドア</strong>（動的な操作・通信・DOM操作）</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>ブラウザがHTMLを表示するまでの仕組み（レンダリングパイプライン）</h3>
+      <p>ユーザーがURLにアクセスしてから画面にページが描画されるまで、ブラウザのレンダリングエンジン（Blink, WebKit, Geckoなど）は以下の工程を高速に実行しています。</p>
+      <ol>
+        <li><strong>HTTP通信による取得：</strong> サーバーからHTMLテキストデータ（バイト列）を受信します。</li>
+        <li><strong>文字コードのデコード：</strong> <code>UTF-8</code> などの指定に基づき、バイト列を文字列に変換します。</li>
+        <li><strong>トークン化とパース（構文解析）：</strong> <code>&lt;div&gt;</code> や <code>&lt;p&gt;</code> などのタグを解析し、ブラウザ内部のデータ構造である<strong>DOMツリー（Document Object Model）</strong>を構築します。</li>
+        <li><strong>CSSOMの構築：</strong> 同時にCSSを解析し、スタイル情報のツリーである<strong>CSSOM（CSS Object Model）</strong>を作成します。</li>
+        <li><strong>レンダーツリーの生成：</strong> DOMとCSSOMを合体させ、実際に画面に表示される要素だけのツリーを作ります（<code>display: none</code> などは除外されます）。</li>
+        <li><strong>レイアウト（リフロー）：</strong> 画面サイズ（ビューポート）に基づき、各要素の正確な位置（座標）と幅・高さを計算します。</li>
+        <li><strong>ペイント（描画）とコンポジット：</strong> ピクセル単位で色や文字を描画し、レイヤーを重ね合わせて画面に表示します。</li>
+      </ol>
+
+      <div class="box-info">
+        <strong>HTML Living Standard（リビングスタンダード）：</strong><br>
+        かつてHTMLは「HTML4」「HTML5」のようにバージョン番号付きで改定されていましたが、現在は標準化団体<strong>WHATWG</strong>によって管理される「HTML Living Standard」となり、バージョン番号を持たず日々継続的にアップデートされています。
+      </div>
+    </section>
+
+    <section id="ch2" class="chapter">
+      <h2>2. HTMLの基本構文とルール</h2>
+      <p>HTMLは<strong>「要素（Element）」</strong>の入れ子（ネスト）構造によって文書を組み立てます。</p>
+
+      <h3>要素（Element）の解剖図</h3>
+      <pre><code>&lt;p class="lead" id="intro"&gt;これはHTMLの段落要素です。&lt;/p&gt;
+▲        ▲                  ▲                      ▲
+開始タグ   属性（属性名="値"）  コンテンツ（内容）       終了タグ</code></pre>
+
+      <ul>
+        <li><strong>開始タグ（Opening Tag）：</strong> 要素の始まりを示します（例：<code>&lt;p&gt;</code>）。</li>
+        <li><strong>終了タグ（Closing Tag）：</strong> スラッシュ <code>/</code> を付け、要素の終わりを示します（例：<code>&lt;/p&gt;</code>）。</li>
+        <li><strong>コンテンツ（Content）：</strong> タグに挟まれたテキストや、別の子要素です。</li>
+        <li><strong>属性（Attribute）：</strong> 要素に追加情報や設定を与えます。必ず<strong>開始タグ内</strong>に記述します。</li>
+      </ul>
+
+      <h3>空要素（Void Elements）</h3>
+      <p>コンテンツを持たず、終了タグが存在しない要素を<strong>空要素（ヴォイド要素）</strong>と呼びます。</p>
+      <p>主な空要素：<code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;link&gt;</code>, <code>&lt;source&gt;</code>, <code>&lt;wbr&gt;</code></p>
+
+      <h3>記述上の重要ルール</h3>
+      <ul>
+        <li><strong>入れ子（ネスト）の順序を守る：</strong> <code>&lt;p&gt;&lt;strong&gt;テキスト&lt;/strong&gt;&lt;/p&gt;</code> は正しいですが、<code>&lt;p&gt;&lt;strong&gt;テキスト&lt;/p&gt;&lt;/strong&gt;</code> のように交差させてはいけません。</li>
+        <li><strong>小文字での記述：</strong> HTMLは大文字・小文字を区別しませんが、現代の標準ではすべて<strong>半角小文字</strong>で書くのが鉄則です。</li>
+        <li><strong>属性値はダブルクォーテーションで囲む：</strong> <code>class="box"</code> のように <code>" "</code> で囲みます。</li>
+        <li><strong>HTMLコメント：</strong> <code>&lt;!-- ここはブラウザに表示されないメモです --&gt;</code> のように記述します。ただしソースコードを見れば誰でも読めるため、パスワードや機密情報は絶対に書かないでください。</li>
+      </ul>
+    </section>
+
+    <section id="ch3" class="chapter">
+      <h2>3. 文書の骨格（メタデータ構造）</h2>
+      <p>すべてのHTMLファイルは、以下の基本テンプレート構造を持ちます。</p>
+
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ja"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;ページのタイトル&lt;/title&gt;
+  &lt;meta name="description" content="検索結果に表示されるページの説明文"&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;link rel="icon" href="favicon.ico"&gt;
+  &lt;script src="app.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- ここに画面に表示されるコンテンツを記述 --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+      <h3>骨格要素の詳細解説</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>要素・宣言</th>
+            <th>役割と仕組み</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>&lt;!DOCTYPE html&gt;</code></td>
+            <td><strong>文書型宣言（DOCTYPE宣言）。</strong>タグではなく、ブラウザに対して「この文書は最新の標準モード（Standards Mode）で解釈せよ」と伝えるスイッチです。これがないと古い互換モード（Quirks Mode）になりレイアウトが崩れます。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;html lang="ja"&gt;</code></td>
+            <td>HTML文書のルート（最上位）要素。<code>lang</code>属性で言語を指定することで、スクリーンリーダーの読み上げ音声、翻訳ツール、検索エンジンに正しい言語を伝えます。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;head&gt;</code></td>
+            <td>機械（ブラウザ・検索エンジン・SNS）向けのメタ情報を格納する領域。中のテキストは原則として画面本体には表示されません。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;meta charset="UTF-8"&gt;</code></td>
+            <td>文字エンコーディングの指定。日本語を含む多言語を文字化けなく扱うため、<code>&lt;head&gt;</code>内の<strong>最上部（先頭から1024バイト以内）</strong>に記述する必要があります。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;meta name="viewport" ...&gt;</code></td>
+            <td>スマホやタブレットでの表示倍率・幅を制御します。<code>width=device-width, initial-scale=1.0</code> を指定しないと、スマホでもPC画面を縮小したような表示になり、レスポンシブデザインが機能しません。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;title&gt;</code></td>
+            <td>ブラウザのタブ名、お気に入り登録時の名前、Google検索結果のタイトルリンクとして使われる極めて重要な要素です。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;link&gt;</code></td>
+            <td>外部リソースとの関連付けを行います。CSSの読み込み（<code>rel="stylesheet"</code>）、ファビコン（<code>rel="icon"</code>）、正規URLの指定（<code>rel="canonical"</code>）などに使用します。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;script&gt;</code></td>
+            <td>JavaScriptを読み込む、または直接記述します。<code>defer</code>属性を付けると、HTMLの解析を止めずにバックグラウンドで読み込み、DOM構築完了後に実行されます。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;body&gt;</code></td>
+            <td>ユーザーの画面に実際に表示されるすべてのコンテンツ（テキスト、画像、ボタンなど）を格納する領域です。1つのHTMLに1つだけ存在します。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="ch4" class="chapter">
+      <h2>4. セマンティック（意味論的）要素</h2>
+      <p>かつてのWeb制作ではレイアウトのすべてを <code>&lt;div&gt;</code>（意味を持たない汎用箱）で作っていましたが、現在は役割に応じた<strong>セマンティック要素</strong>を使うことが推奨されています。これによりSEO（検索エンジン最適化）とアクセシビリティが大幅に向上します。</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>タグ名</th>
+            <th>意味・役割</th>
+            <th>使用上のポイント</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>&lt;header&gt;</code></td>
+            <td>導入部・ヘッダー</td>
+            <td>サイト全体のヘッダー（ロゴ、グローバルナビ）だけでなく、<code>&lt;article&gt;</code>内の記事タイトル・投稿日エリアとしても使用可能。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;nav&gt;</code></td>
+            <td>主要なナビゲーション</td>
+            <td>サイト内の主要メニュー、パンくずリスト、目次などに使用。ページ内のすべてのリンクを囲む必要はありません。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;main&gt;</code></td>
+            <td>そのページの主題・メインコンテンツ</td>
+            <td>ページ固有の主要コンテンツを囲みます。<strong>1ページに1つだけ</strong>（非表示のものを除く）配置し、ヘッダーやサイドバーは含めません。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;article&gt;</code></td>
+            <td>独立して完結するコンテンツ</td>
+            <td>ブログ記事、ニュース記事、商品カード、SNSの投稿など、それ単体で切り出しても意味が通じる塊に使います。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;section&gt;</code></td>
+            <td>テーマごとのまとまり（章・節）</td>
+            <td>記事内の章や、トップページの「サービス紹介」「お知らせ」などの区切り。原則として中に<strong>見出し（<code>h2</code>〜<code>h6</code>）</strong>を含めます。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;aside&gt;</code></td>
+            <td>補足情報・余談</td>
+            <td>メインコンテンツと間接的に関連するサイドバー、広告、関連記事リンク、用語解説などに使用します。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;footer&gt;</code></td>
+            <td>フッター・末尾情報</td>
+            <td>著作権表示（コピーライト）、運営者情報、関連リンクなど。<code>&lt;article&gt;</code>の末尾の著者情報としても使えます。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;div&gt;</code></td>
+            <td>意味を持たないブロック要素</td>
+            <td>上記のセマンティック要素のどれにも当てはまらない場合や、純粋にCSSのレイアウト調整（FlexboxやGridの親など）のために使います。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="ch5" class="chapter">
+      <h2>5. テキスト・見出し・意味付け要素</h2>
+
+      <h3>見出し要素（<code>&lt;h1&gt;</code> 〜 <code>&lt;h6&gt;</code>）</h3>
+      <p>文書の階層構造（アウトライン）を示します。文字を大きくするためではなく、文書の構造を表すために使います。</p>
+      <ul>
+        <li><code>&lt;h1&gt;</code>：ページ全体の最上位タイトル（原則として1ページに1つ）。</li>
+        <li><code>&lt;h2&gt;</code>：大見出し（章）。</li>
+        <li><code>&lt;h3&gt;</code>：中見出し（節）。<code>h1</code>の次にいきなり<code>h3</code>を使うなど、階層を飛ばすのは避けます。</li>
+      </ul>
+
+      <h3>段落・改行・区切り</h3>
+      <ul>
+        <li><code>&lt;p&gt;</code>：1つの段落（Paragraph）を表します。余白を作るために空の <code>&lt;p&gt;&lt;/p&gt;</code> を連続で書いてはいけません。</li>
+        <li><code>&lt;br&gt;</code>：段落内の強制改行（住所や詩の改行など）。レイアウトの隙間空けには使いません。</li>
+        <li><code>&lt;hr&gt;</code>：場面の転換や話題の区切り（水平線として表示されます）。</li>
+        <li><code>&lt;pre&gt;</code>：半角スペースや改行をソースコードのまま等幅フォントで表示します（プログラムコードの掲載など）。</li>
+        <li><code>&lt;blockquote&gt;</code>：他の情報源からの長い引用ブロック。<code>cite</code>属性に引用元URLを指定できます。</li>
+      </ul>
+
+      <h3>インラインテキストの意味付け要素</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>タグ</th>
+            <th>意味</th>
+            <th>デフォルト表示・備考</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>&lt;strong&gt;</code></td>
+            <td><strong>強い重要性・緊急性・警告</strong></td>
+            <td>太字。単なる装飾ではなく意味的な重要性を示します。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;em&gt;</code></td>
+            <td><em>ストレス強調（アクセント）</em></td>
+            <td>斜体。文脈の中で強調したい箇所に使います。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;mark&gt;</code></td>
+            <td><mark>関連性のあるハイライト</mark></td>
+            <td>黄色い蛍光ペン風の背景。検索結果の一致キーワードの強調など。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;small&gt;</code></td>
+            <td><small>細目・免責事項・著作権表示</small></td>
+            <td>一回り小さい文字。注釈やコピーライト（<code>&lt;small&gt;&amp;copy; 2026 ...&lt;/small&gt;</code>）に最適。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;del&gt;</code> / <code>&lt;ins&gt;</code></td>
+            <td><del>削除されたテキスト</del> / <ins>追加されたテキスト</ins></td>
+            <td>打ち消し線 / 下線。価格改定の旧価格や記事の訂正履歴などに使います。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;code&gt;</code></td>
+            <td><code>プログラムのソースコード</code></td>
+            <td>等幅フォント。文中の変数名やタグ名の表記に。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;kbd&gt;</code></td>
+            <td><kbd>キーボード入力</kbd></td>
+            <td><kbd>Ctrl</kbd> + <kbd>C</kbd> のようなユーザー入力キーを表します。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;sub&gt;</code> / <code>&lt;sup&gt;</code></td>
+            <td>下付き文字 / 上付き文字</td>
+            <td>化学式（H<sub>2</sub>O）や累乗（E=mc<sup>2</sup>）、注釈番号<sup>1</sup>に使用。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;time&gt;</code></td>
+            <td>日時・期間</td>
+            <td><code>&lt;time datetime="2026-12-02"&gt;2026年12月2日&lt;/time&gt;</code> のように機械が読める形式を持たせます。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;ruby&gt;</code> / <code>&lt;rt&gt;</code></td>
+            <td>ふりがな（ルビ）</td>
+            <td><ruby>漢<rt>かん</rt>字<rt>じ</rt></ruby> のように振り仮名を付けます。</td>
+          </tr>
+          <tr>
+            <td><code>&lt;span&gt;</code></td>
+            <td>意味を持たないインライン要素</td>
+            <td>文章の一部の色を変えたり、JSで操作するために囲む汎用インライン要素です。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="ch6" class="chapter">
+      <h2>6. リンクとナビゲーションの仕組み</h2>
+      <p>HTMLの「HyperText（ハイパーテキスト）」たる所以が、文書同士を結びつける <code>&lt;a&gt;</code>（アンカー）要素です。</p>
+
+      <h3><code>&lt;a&gt;</code> 要素の主な属性と書き方</h3>
+      <pre><code>&lt;!-- 1. 外部サイトへのリンク（別タブで開く場合はセキュリティ対策のrel属性を付与） --&gt;
+&lt;a href="https://example.com" target="_blank" rel="noopener noreferrer"&gt;外部サイトへ&lt;/a&gt;
+
+&lt;!-- 2. ページ内リンク（特定のidを持つ要素へジャンプ） --&gt;
+&lt;a href="#ch1"&gt;第1章へ戻る&lt;/a&gt;
+
+&lt;!-- 3. ファイルのダウンロードリンク --&gt;
+&lt;a href="document.pdf" download="資料.pdf"&gt;PDFをダウンロード&lt;/a&gt;
+
+&lt;!-- 4. 電話発信・メール起動 --&gt;
+&lt;a href="tel:09012345678"&gt;電話をかける&lt;/a&gt;
+&lt;a href="mailto:info@example.com"&gt;メールを送る&lt;/a&gt;</code></pre>
+
+      <div class="box-warn">
+        <strong>セキュリティ注意（タブナビング対策）：</strong><br>
+        <code>target="_blank"</code> を使う際は、リンク先ページから元のページを操作される脆弱性を防ぐため、必ず <code>rel="noopener noreferrer"</code> を併記するのが標準的なセキュリティ対策です（最新ブラウザは自動でnoopenerを付与しますが、明記が推奨されます）。
+      </div>
+
+      <h3>絶対パスと相対パス</h3>
+      <ul>
+        <li><strong>絶対URL：</strong> <code>https://example.com/images/logo.png</code> のようにプロトコルからすべて書く形式。外部サイトへのリンクに使用。</li>
+        <li><strong>ルート相対パス：</strong> <code>/images/logo.png</code> のように先頭に <code>/</code> を付け、サイトのトップ階層（ドキュメントルート）を基準にする形式。大規模サイトで便利。</li>
+        <li><strong>相対パス：</strong> 現在のファイル位置を基準にする形式（同階層なら <code>./style.css</code>、1つ上の階層なら <code>../index.html</code>）。</li>
+      </ul>
+    </section>
+
+    <section id="ch7" class="chapter">
+      <h2>7. リスト（箇条書き・手順・定義）</h2>
+      <p>HTMLには用途に応じて3種類のリスト要素が用意されています。</p>
+
+      <h3>1. 順序なしリスト（<code>&lt;ul&gt;</code> + <code>&lt;li&gt;</code>）</h3>
+      <p>順番を入れ替えても意味が変わらない箇条書き（買い物リスト、ナビゲーションメニューなど）に使います。<code>&lt;ul&gt;</code>の直下には<code>&lt;li&gt;</code>（または<code>script</code>/<code>template</code>）しか置けません。</p>
+
+      <h3>2. 順序付きリスト（<code>&lt;ol&gt;</code> + <code>&lt;li&gt;</code>）</h3>
+      <p>手順、ランキング、工程など、順番に意味があるリストに使います。<code>start="5"</code>（開始番号）や <code>reversed</code>（逆順）属性も使えます。</p>
+
+      <h3>3. 説明リスト（<code>&lt;dl&gt;</code> + <code>&lt;dt&gt;</code> + <code>&lt;dd&gt;</code>）</h3>
+      <p>用語と説明文、FAQ（質問と回答）、会社概要の「項目名と値」のペアを表すのに最適です。</p>
+      <pre><code>&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;Webページの構造を記述するマークアップ言語です。&lt;/dd&gt;
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;Webページの見た目やレイアウトを指定するスタイルシート言語です。&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+    </section>
+
+    <section id="ch8" class="chapter">
+      <h2>8. 画像・音声・動画・埋め込み</h2>
+
+      <h3>画像の表示（<code>&lt;img&gt;</code> と <code>&lt;figure&gt;</code>）</h3>
+      <pre><code>&lt;figure&gt;
+  &lt;img src="photo.webp" alt="夕暮れの諏訪湖の風景" width="800" height="450" loading="lazy"&gt;
+  &lt;figcaption&gt;図1：秋の夕暮れ時の風景&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+      <ul>
+        <li><code>src</code>：画像ファイルのパス（必須）。</li>
+        <li><code>alt</code>：<strong>代替テキスト（必須）。</strong>画像が表示できない時や、視覚障害者向けのスクリーンリーダーが読み上げる説明文です。装飾目的の無意味な画像の場合は <code>alt=""</code>（空文字）を指定し、読み上げをスキップさせます。</li>
+        <li><code>width</code> / <code>height</code>：本来の縦横サイズ（ピクセル単位の数値のみ）。これを指定しておくことで、画像読み込み前にブラウザがスペースを確保し、画面がガタッとズレる現象（CLS：Cumulative Layout Shift）を防ぎます。</li>
+        <li><code>loading="lazy"</code>：画面スクロールで近づくまで画像の読み込みを遅延させ、初期表示を高速化します（ファーストビュー内の画像には付けないこと）。</li>
+      </ul>
+
+      <h3>レスポンシブ画像（<code>&lt;picture&gt;</code>）</h3>
+      <p>画面幅や対応画像フォーマット（AVIF / WebP / JPEG）に応じて最適な画像を出し分けます。</p>
+      <pre><code>&lt;picture&gt;
+  &lt;source srcset="hero.avif" type="image/avif"&gt;
+  &lt;source srcset="hero-sp.webp" media="(max-width: 600px)" type="image/webp"&gt;
+  &lt;img src="hero-pc.jpg" alt="メインビジュアル" width="1200" height="600"&gt;
+&lt;/picture&gt;</code></pre>
+
+      <h3>動画・音声・外部埋め込み</h3>
+      <ul>
+        <li><code>&lt;video src="movie.mp4" controls poster="thumb.jpg"&gt;&lt;/video&gt;</code>：動画プレイヤーを埋め込みます。自動再生（<code>autoplay</code>）させる場合はブラウザの仕様上 <code>muted</code>（消音）と <code>playsinline</code> の併用が必須です。</li>
+        <li><code>&lt;audio src="sound.mp3" controls&gt;&lt;/audio&gt;</code>：音声プレイヤーを埋め込みます。</li>
+        <li><code>&lt;iframe src="..." title="..."&gt;&lt;/iframe&gt;</code>：YouTube動画やGoogleマップなど、別のHTMLページを枠内に埋め込みます。アクセシビリティのため<code>title</code>属性が必須です。</li>
+      </ul>
+    </section>
+
+    <section id="ch9" class="chapter">
+      <h2>9. テーブル（表組み）の完全構造</h2>
+      <p>テーブルは二次元のデータ表を表すために使います（ページ全体のレイアウト目的で使ってはいけません）。</p>
+
+      <pre><code>&lt;table&gt;
+  &lt;caption&gt;2026年度 四半期別売上推移（単位：万円）&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;部門&lt;/th&gt;
+      &lt;th scope="col"&gt;第1四半期&lt;/th&gt;
+      &lt;th scope="col"&gt;第2四半期&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;Web事業部&lt;/th&gt;
+      &lt;td&gt;1,200&lt;/td&gt;
+      &lt;td&gt;1,450&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;アプリ事業部&lt;/th&gt;
+      &lt;td&gt;980&lt;/td&gt;
+      &lt;td&gt;1,120&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;合計&lt;/th&gt;
+      &lt;td&gt;2,180&lt;/td&gt;
+      &lt;td&gt;2,570&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+
+      <ul>
+        <li><code>&lt;caption&gt;</code>：表のタイトル。<code>&lt;table&gt;</code>の直下に配置します。</li>
+        <li><code>&lt;thead&gt;</code> / <code>&lt;tbody&gt;</code> / <code>&lt;tfoot&gt;</code>：ヘッダー行・データ本体・集計フッター行をグループ化します。</li>
+        <li><code>&lt;tr&gt;</code>：表の1行（Table Row）。</li>
+        <li><code>&lt;th&gt;</code>：見出しセル（Table Header）。<code>scope="col"</code>（列の見出し）または <code>scope="row"</code>（行の見出し）を指定すると、データセルとの関係が明確になります。</li>
+        <li><code>&lt;td&gt;</code>：データセル（Table Data）。</li>
+        <li>セルの結合：横方向に結合する時は <code>colspan="2"</code>、縦方向に結合する時は <code>rowspan="2"</code> を<code>th</code>や<code>td</code>に指定します。</li>
+      </ul>
+    </section>
+
+    <section id="ch10" class="chapter">
+      <h2>10. フォームと入力コントロール</h2>
+      <p>ユーザーがデータを入力し、サーバーへ送信するための仕組みです。</p>
+
+      <h3><code>&lt;form&gt;</code> 要素の基本属性</h3>
+      <ul>
+        <li><code>action</code>：データの送信先URL。</li>
+        <li><code>method</code>：HTTP送信メソッド。
+          <ul>
+            <li><code>GET</code>：検索フォームなど。入力値がURLの末尾（<code>?q=キーワード</code>）に付加されて送信されます。</li>
+            <li><code>POST</code>：会員登録・ログイン・お問い合わせなど。リクエストボディに格納して送信され、URLに露出せず大容量データも送れます。</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>主な <code>&lt;input&gt;</code> の <code>type</code> 一覧と実践デモ</h3>
+      <p><code>&lt;label&gt;</code> 要素の <code>for</code> 属性と、<code>&lt;input&gt;</code> の <code>id</code> 属性を一致させると、ラベルの文字をクリックした時にも入力欄にフォーカスが当たり、操作性とアクセシビリティが向上します。</p>
+
+      <div class="demo-box">
+        <span class="demo-label">ライブデモ（実際に操作できます）</span>
+        <form onsubmit="event.preventDefault(); alert('デモフォームが検証を通過しました！');">
+          <p>
+            <label for="demo-text">お名前（必須）：</label><br>
+            <input type="text" id="demo-text" name="username" placeholder="例：山田 太郎" required autocomplete="name">
+          </p>
+          <p>
+            <label for="demo-email">メールアドレス（自動形式チェック）：</label><br>
+            <input type="email" id="demo-email" name="email" placeholder="user@example.com" required autocomplete="email">
+          </p>
+          <p>
+            <label for="demo-pass">パスワード（8文字以上）：</label><br>
+            <input type="password" id="demo-pass" name="password" minlength="8" required>
+          </p>
+          <p>
+            <label for="demo-date">日付選択：</label>
+            <input type="date" id="demo-date" name="date">
+            <label for="demo-color" style="margin-left:1rem;">カラー選択：</label>
+            <input type="color" id="demo-color" name="color" value="#2563eb">
+            <label for="demo-range" style="margin-left:1rem;">音量スライダー：</label>
+            <input type="range" id="demo-range" name="volume" min="0" max="100" value="70">
+          </p>
+          <fieldset style="border:1px solid #cbd5e1; border-radius:6px; padding:0.75rem; margin-bottom:1rem;">
+            <legend>ご希望のプラン（ラジオボタン：単一選択）</legend>
+            <label><input type="radio" name="plan" value="free" checked> 無料プラン</label>
+            <label style="margin-left:1rem;"><input type="radio" name="plan" value="pro"> プロプラン</label>
+          </fieldset>
+          <fieldset style="border:1px solid #cbd5e1; border-radius:6px; padding:0.75rem; margin-bottom:1rem;">
+            <legend>興味のある分野（チェックボックス：複数選択）</legend>
+            <label><input type="checkbox" name="interest" value="html"> HTML/CSS</label>
+            <label style="margin-left:1rem;"><input type="checkbox" name="interest" value="js"> JavaScript</label>
+            <label style="margin-left:1rem;"><input type="checkbox" name="interest" value="backend"> サーバーサイド</label>
+          </fieldset>
+          <p>
+            <label for="demo-select">都道府県（セレクトボックス）：</label>
+            <select id="demo-select" name="pref">
+              <option value="">選択してください</option>
+              <option value="nagano">長野県</option>
+              <option value="tokyo">東京都</option>
+              <option value="osaka">大阪府</option>
+            </select>
+          </p>
+          <p>
+            <label for="demo-textarea">自由記述欄（複数行テキスト）：</label><br>
+            <textarea id="demo-textarea" name="message" rows="3" cols="40" placeholder="ご意見をお書きください"></textarea>
+          </p>
+          <button type="submit" style="background:#2563eb; color:#fff; border:none; padding:0.6rem 1.2rem; border-radius:6px; cursor:pointer; font-weight:bold;">送信テスト（HTML標準バリデーション実行）</button>
+        </form>
+      </div>
+
+      <h3>HTML標準のバリデーション（入力検証）属性</h3>
+      <ul>
+        <li><code>required</code>：入力必須にします。</li>
+        <li><code>minlength</code> / <code>maxlength</code>：文字数の最小・最大を制限します。</li>
+        <li><code>min</code> / <code>max</code> / <code>step</code>：数値や日付の最小値・最大値・刻み幅を指定します。</li>
+        <li><code>pattern</code>：正規表現による入力フォーマット制限（例：<code>pattern="[0-9]{3}-[0-9]{4}"</code> で郵便番号形式）。</li>
+        <li><code>readonly</code>：読み取り専用（値は送信される）。</li>
+        <li><code>disabled</code>：無効化（操作不可で、フォーム送信時にも値は送信されない）。</li>
+      </ul>
+    </section>
+
+    <section id="ch11" class="chapter">
+      <h2>11. インタラクティブ要素・最新HTMLタグ</h2>
+      <p>現代のHTMLでは、JavaScriptを書かなくても標準タグだけで開閉UIやモーダルダイアログを実装できます。</p>
+
+      <h3>1. アコーディオンUI（<code>&lt;details&gt;</code> と <code>&lt;summary&gt;</code>）</h3>
+      <div class="demo-box">
+        <span class="demo-label">ライブデモ</span>
+        <details>
+          <summary style="cursor:pointer; font-weight:bold;">ここをクリックすると詳細が開閉します（JS不要）</summary>
+          <p style="margin-bottom:0;"><code>&lt;details&gt;</code>と<code>&lt;summary&gt;</code>を使うと、FAQや補足説明の折りたたみUIがHTMLだけで完結します。<code>open</code>属性を最初から付けておくと初期状態で開いた状態になります。</p>
+        </details>
+      </div>
+
+      <h3>2. モーダルダイアログ（<code>&lt;dialog&gt;</code>）</h3>
+      <p>ポップアップウィンドウや確認モーダルを標準機能で提供します。JavaScriptの <code>dialog.showModal()</code> で開くと、背景の操作ロック（イナート化）、Escキーでの閉じる操作、フォーカストラップが自動で有効になります。</p>
+      <div class="demo-box">
+        <span class="demo-label">ライブデモ</span>
+        <button type="button" onclick="document.getElementById('sample-dialog').showModal()">モーダルダイアログを開く</button>
+        <dialog id="sample-dialog" style="border:none; border-radius:8px; padding:1.5rem; box-shadow:0 10px 25px rgba(0,0,0,0.2); max-width:400px;">
+          <h4 style="margin-top:0;">HTML標準の &lt;dialog&gt; 要素</h4>
+          <p>Escキーを押すか、下のボタンを押すと閉じることができます。</p>
+          <form method="dialog">
+            <button type="submit">閉じる</button>
+          </form>
+        </dialog>
+      </div>
+
+      <h3>3. 入力候補リスト（<code>&lt;datalist&gt;</code>）と進捗バー（<code>&lt;progress&gt;</code>）</h3>
+      <div class="demo-box">
+        <span class="demo-label">ライブデモ</span>
+        <p>
+          <label for="browser-choice">ブラウザを入力または選択（datalist）：</label>
+          <input list="browsers" id="browser-choice" name="browser" placeholder="文字を入力すると候補が出ます">
+          <datalist id="browsers">
+            <option value="Google Chrome">
+            <option value="Safari">
+            <option value="Microsoft Edge">
+            <option value="Mozilla Firefox">
+          </datalist>
+        </p>
+        <p style="margin-bottom:0;">
+          <label for="file-progress">ダウンロード進捗（progress）：</label>
+          <progress id="file-progress" max="100" value="75">75%</progress> 75%
+        </p>
+      </div>
+    </section>
+
+    <section id="ch12" class="chapter">
+      <h2>12. グローバル属性とカスタムデータ属性</h2>
+      <p><strong>グローバル属性</strong>とは、すべてのHTML要素に共通して指定できる属性のことです。</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>属性名</th>
+            <th>役割・機能</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>id</code></td>
+            <td>文書内で<strong>一意（重複不可）</strong>の識別子。ページ内リンクの目的地、<code>label</code>の紐付け、JSからの要素取得に使用。</td>
+          </tr>
+          <tr>
+            <td><code>class</code></td>
+            <td>要素の分類名（複数指定可、重複可）。主にCSSのスタイル適用やJSでのグループ操作に使用。</td>
+          </tr>
+          <tr>
+            <td><code>style</code></td>
+            <td>インラインでCSSを直接記述します（保守性が下がるため、原則は外部CSSを使用）。</td>
+          </tr>
+          <tr>
+            <td><code>title</code></td>
+            <td>マウスカーソルを乗せた時にツールチップとして表示される補足説明。</td>
+          </tr>
+          <tr>
+            <td><code>hidden</code></td>
+            <td>要素を非表示にします（ブラウザ上で描画されず、スクリーンリーダーからも隠れます）。</td>
+          </tr>
+          <tr>
+            <td><code>tabindex</code></td>
+            <td>キーボードのTabキーでのフォーカス順序を制御します（<code>0</code>でフォーカス可能に、<code>-1</code>でJSからのみフォーカス可能に）。</td>
+          </tr>
+          <tr>
+            <td><code>contenteditable</code></td>
+            <td><code>contenteditable="true"</code> にすると、ユーザーがブラウザ上でその要素内のテキストを直接編集できるようになります。</td>
+          </tr>
+          <tr>
+            <td><code>inert</code></td>
+            <td>その要素とその子孫のクリック、フォーカス、テキスト選択をすべて無効化します（背景ロックなどに便利）。</td>
+          </tr>
+          <tr>
+            <td><code>data-*</code></td>
+            <td><strong>カスタムデータ属性。</strong><code>data-user-id="105"</code> のように開発者が独自のデータをHTMLに埋め込み、JavaScriptの <code>element.dataset.userId</code> で取得できます。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="ch13" class="chapter">
+      <h2>13. アクセシビリティ（a11y）と WAI-ARIA</h2>
+      <p>Webアクセシビリティとは、高齢者や視覚・聴覚・運動機能に障害のある人を含め、すべての人がWebの情報を利用できるようにする設計思想です。</p>
+
+      <h3>アクセシビリティの鉄則</h3>
+      <ol>
+        <li><strong>適切なHTMLタグをまず使う：</strong> ボタン機能を作るなら <code>&lt;div onclick="..."&gt;</code> ではなく、最初からキーボード操作やEnterキー対応が組み込まれている <code>&lt;button&gt;</code> を使います。</li>
+        <li><strong>WAI-ARIA（ウェイ・アリア）による補完：</strong> 標準HTMLだけでは意味や状態（メニューが開いているか閉じているか等）を伝えきれないカスタムUIに対して、<code>role</code> 属性や <code>aria-*</code> 属性を付与します。</li>
+      </ol>
+
+      <h3>よく使われる ARIA 属性の例</h3>
+      <ul>
+        <li><code>aria-label="メニューを閉じる"</code>：アイコンだけのボタンなど、視覚的なテキストがない要素にスクリーンリーダー用の名前を付けます。</li>
+        <li><code>aria-expanded="true" / "false"</code>：ハンバーガーメニューやアコーディオンが現在展開中かどうかを伝えます。</li>
+        <li><code>aria-hidden="true"</code>：装飾用のアイコンフォントやSVGなどを、読み上げソフトから無視させます。</li>
+        <li><code>aria-live="polite"</code>：検索結果の件数更新やエラーメッセージなど、画面遷移なしで動的に書き換わったテキストを自動で読み上げさせます。</li>
+      </ul>
+    </section>
+
+    <section id="ch14" class="chapter">
+      <h2>14. 文字参照（エスケープ）・MIMEタイプ</h2>
+      <p>HTMLでは <code>&lt;</code> や <code>&gt;</code> がタグの記号として解釈されるため、本文中にそのまま表示したい場合は<strong>文字実体参照（エスケープ処理）</strong>を行います。</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>表示される文字</th>
+            <th>文字実体参照（HTMLコード）</th>
+            <th>用途・注意点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>&lt;</code></td>
+            <td><code>&amp;lt;</code></td>
+            <td>小なり記号（Less Than）。タグの開始と誤認されるのを防ぐ。</td>
+          </tr>
+          <tr>
+            <td><code>&gt;</code></td>
+            <td><code>&amp;gt;</code></td>
+            <td>大なり記号（Greater Than）。タグの終了と誤認されるのを防ぐ。</td>
+          </tr>
+          <tr>
+            <td><code>&amp;</code></td>
+            <td><code>&amp;amp;</code></td>
+            <td>アンパサンド。文字参照の開始記号と誤認されるのを防ぐ。</td>
+          </tr>
+          <tr>
+            <td><code>"</code></td>
+            <td><code>&amp;quot;</code></td>
+            <td>ダブルクォーテーション。属性値の区切りと誤認されるのを防ぐ。</td>
+          </tr>
+          <tr>
+            <td>（改行しない空白）</td>
+            <td><code>&amp;nbsp;</code></td>
+            <td>単語の途中での自動改行を防ぐスペース（Non-Breaking Space）。</td>
+          </tr>
+          <tr>
+            <td><code>&copy;</code></td>
+            <td><code>&amp;copy;</code></td>
+            <td>著作権マーク（Copyright）。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="box-warn">
+        <strong>XSS（クロスサイトスクリプティング）攻撃の防止：</strong><br>
+        掲示板やSNSなど、ユーザーが入力した文字列をHTMLとして画面に出力する際は、必ず <code>&lt;</code> や <code>&gt;</code> などを上記の文字参照へエスケープ変換する必要があります。これを怠ると、悪意あるユーザーが <code>&lt;script&gt;...&lt;/script&gt;</code> を投稿して他のユーザーのブラウザ上で不正なプログラムを実行させる脆弱性（XSS）につながります。
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <p>HTML Complete Reference Guide &mdash; Written in Pure Semantic HTML5 &amp; CSS3</p>
+</footer>
+
+</body>
+</html>
